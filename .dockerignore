@@ -1,0 +1,17 @@
+.git
+.github
+.vscode
+docs
+scripts
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.tsbuildinfo
+backend/*.db
+backend/uploads/*
+.env
+.env.*

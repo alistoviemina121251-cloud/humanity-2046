@@ -1,0 +1,27 @@
+# Blueprint Render : https://render.com/docs/blueprint-spec
+# Render → New → Blueprint → choisir ce dépôt GitHub. Render demandera ADMIN_INITIAL_PASSWORD.
+services:
+  - type: web
+    name: humanity-2046
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true          # clé aléatoire générée par Render, jamais dans le dépôt
+      - key: COOKIE_SECURE
+        value: "true"                # Render sert le site en HTTPS
+      # Base SQLite dans le conteneur : 100 % gratuit et sans date d'expiration.
+      # Les contenus du musée sont recréés au démarrage ; comptes et progression repartent
+      # de zéro quand le service redémarre. Pour une base persistante, voir docs/DEPLOIEMENT.md.
+      - key: ADMIN_EMAIL
+        value: admin@humanity2046.org
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false                  # à saisir dans Render : le mot de passe de développement est public
+      - key: ANTHROPIC_API_KEY
+        sync: false                  # facultatif : laisser vide pour AURA en mode local
+
